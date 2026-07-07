@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rani Jawed — AI Engineer · Developer · Designer</title>
+<meta name="description" content="Portfolio of Rani Jawed — AI Engineer, Software Developer and UI/UX Designer from Karachi, Pakistan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1A0711;
+  --surface:#2A0F1E;
+  --surface-2:#3A1529;
+  --line:#4A1F35;
+  --text:#FFE9F2;
+  --muted:#C98BA8;
+  --darkpink:#D81B60;
+  --lightpink:#FF9EC4;
+  --grad:linear-gradient(100deg,#D81B60 0%,#FF9EC4 100%);
+  --radius:18px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--ink);
+  color:var(--text);
+  font-family:'Inter',system-ui,sans-serif;
+  line-height:1.65;
+  overflow-x:hidden;
+}
+::selection{background:var(--darkpink);color:#fff}
+h1,h2,h3{font-family:'Sora',sans-serif;line-height:1.15}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+.mono{font-family:'JetBrains Mono',monospace}
+
+/* ---------- Nav ---------- */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:18px 5vw;
+  background:rgba(26,7,17,.75);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.logo{font-family:'Sora',sans-serif;font-weight:800;font-size:1.05rem;letter-spacing:.02em}
+.logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav-links{display:flex;gap:28px;font-size:.88rem;color:var(--muted)}
+.nav-links a{transition:color .2s}
+.nav-links a:hover,.nav-links a:focus-visible{color:var(--text)}
+.hamburger{
+  display:none;
+  background:transparent;border:1px solid var(--line);
+  border-radius:10px;cursor:pointer;
+  padding:8px 10px;
+  flex-direction:column;gap:5px;
+}
+.hamburger span{
+  display:block;width:22px;height:2px;
+  background:var(--text);border-radius:2px;
+  transition:transform .25s ease, opacity .25s ease;
+}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--lightpink);outline-offset:3px;border-radius:4px}
+
+/* ---------- Hero ---------- */
+header{
+  min-height:100vh;
+  display:flex;align-items:center;
+  position:relative;
+  padding:120px 5vw 80px;
+}
+.hero-glow{
+  position:absolute;
+  right:-12vw;top:12%;
+  width:52vw;height:52vw;max-width:680px;max-height:680px;
+  background:radial-gradient(circle at center, rgba(216,27,96,.28), rgba(255,158,196,.10) 45%, transparent 70%);
+  filter:blur(10px);
+  pointer-events:none;
+}
+.hero-inner{max-width:820px;position:relative;z-index:2}
+.eyebrow{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.8rem;color:var(--lightpink);
+  letter-spacing:.14em;text-transform:uppercase;
+  margin-bottom:20px;display:flex;align-items:center;gap:10px;
+}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--lightpink);display:inline-block}
+h1{
+  font-size:clamp(2.6rem,6.5vw,4.6rem);
+  font-weight:800;letter-spacing:-.02em;
+  margin-bottom:22px;
+}
+h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{font-size:1.1rem;color:var(--muted);max-width:560px;margin-bottom:34px}
+.prompt-line{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.95rem;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:14px 18px;
+  display:inline-flex;align-items:center;gap:10px;
+  margin-bottom:36px;
+}
+.prompt-line .arrow{color:var(--darkpink)}
+.cursor{display:inline-block;width:9px;height:1.15em;background:var(--lightpink);animation:blink 1s steps(1) infinite;vertical-align:text-bottom}
+@keyframes blink{50%{opacity:0}}
+.cta-row{display:flex;gap:16px;flex-wrap:wrap}
+.btn{
+  font-family:'Sora',sans-serif;font-weight:600;font-size:.92rem;
+  padding:13px 26px;border-radius:100px;cursor:pointer;border:none;
+  transition:transform .18s ease, box-shadow .18s ease;
+}
+.btn-primary{background:var(--grad);color:#2A0714}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(216,27,96,.35)}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--darkpink);transform:translateY(-2px)}
+
+/* ---------- Sections ---------- */
+section{padding:96px 5vw;max-width:1160px;margin:0 auto}
+.section-tag{
+  font-family:'JetBrains Mono',monospace;font-size:.78rem;
+  color:var(--darkpink);letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px;
+}
+h2{font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:700;margin-bottom:18px;letter-spacing:-.01em}
+.section-lede{color:var(--muted);max-width:640px;margin-bottom:48px}
+
+/* About */
+.about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:start}
+.about-text p{color:var(--muted);margin-bottom:16px}
+.about-text strong{color:var(--text);font-weight:600}
+.fact-card{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:28px;
+}
+.fact-card li{
+  list-style:none;display:flex;justify-content:space-between;gap:14px;
+  padding:12px 0;border-bottom:1px solid var(--line);font-size:.92rem;
+}
+.fact-card li:last-child{border-bottom:none}
+.fact-card .k{color:var(--muted)}
+.fact-card .v{font-weight:600;text-align:right}
+
+/* Skills */
+.skill-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.skill-card{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:26px;
+  transition:border-color .2s, transform .2s;
+}
+.skill-card:hover{border-color:var(--darkpink);transform:translateY(-3px)}
+.skill-card h3{font-size:1.02rem;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.skill-card h3 .dot{width:9px;height:9px;border-radius:50%;background:var(--grad);display:inline-block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  font-family:'JetBrains Mono',monospace;font-size:.76rem;
+  background:var(--surface-2);border:1px solid var(--line);
+  padding:5px 12px;border-radius:100px;color:var(--muted);
+}
+
+/* Projects */
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.project{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:30px;
+  display:flex;flex-direction:column;gap:14px;
+  position:relative;overflow:hidden;
+  transition:transform .22s ease, border-color .22s;
+}
+.project::before{
+  content:"";position:absolute;inset:0 0 auto 0;height:3px;
+  background:var(--grad);opacity:0;transition:opacity .22s;
+}
+.project:hover{transform:translateY(-5px);border-color:#6A2A48}
+.project:hover::before{opacity:1}
+.project .ptag{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--lightpink);letter-spacing:.12em;text-transform:uppercase}
+.project h3{font-size:1.2rem}
+.project p{color:var(--muted);font-size:.93rem;flex:1}
+.project .stack{display:flex;flex-wrap:wrap;gap:7px}
+
+/* Timeline */
+.timeline{position:relative;padding-left:34px}
+.timeline::before{
+  content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;
+  background:linear-gradient(var(--darkpink),var(--lightpink));border-radius:2px;
+}
+.t-item{position:relative;padding-bottom:42px}
+.t-item:last-child{padding-bottom:0}
+.t-item::before{
+  content:"";position:absolute;left:-32px;top:6px;
+  width:14px;height:14px;border-radius:50%;
+  background:var(--ink);border:3px solid var(--darkpink);
+}
+.t-item .when{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--lightpink);margin-bottom:6px}
+.t-item h3{font-size:1.1rem;margin-bottom:6px}
+.t-item p{color:var(--muted);font-size:.93rem;max-width:620px}
+
+/* Contact */
+.contact-wrap{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:24px;padding:60px 5vw;text-align:center;
+  position:relative;overflow:hidden;
+}
+.contact-wrap h2{margin-bottom:12px}
+.contact-wrap p{color:var(--muted);max-width:480px;margin:0 auto 32px}
+.contact-links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+footer{
+  text-align:center;padding:36px 5vw;color:var(--muted);
+  font-size:.84rem;border-top:1px solid var(--line);margin-top:60px;
+}
+
+/* Reveal on scroll */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease, transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+@media (max-width:760px){
+  .hamburger{display:flex}
+  .nav-links{
+    display:none;
+    position:fixed;top:64px;left:0;right:0;
+    flex-direction:column;gap:0;
+    background:rgba(26,7,17,.97);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+    padding:10px 0;
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{
+    padding:14px 6vw;font-size:1rem;
+    border-bottom:1px solid var(--line);
+  }
+  .nav-links a:last-child{border-bottom:none}
+  .about-grid{grid-template-columns:1fr}
+  section{padding:70px 6vw}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Rani<span>Jawed</span><span class="mono" style="color:var(--muted);font-weight:400">.dev</span></div>
+  <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-links" id="navLinks">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#journey">Journey</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="eyebrow">Karachi, Pakistan · AI Engineer</div>
+    <h1>Rani Jawed<br><span class="grad">builds with AI.</span></h1>
+    <p class="hero-sub">AI Engineer, Software Developer aur UI/UX Designer — turning ideas into intelligent, beautifully designed products.</p>
+    <div class="prompt-line" aria-label="animated prompt">
+      <span class="arrow">&gt;</span>
+      <span id="typed"></span>
+      <span class="cursor" aria-hidden="true"></span>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#projects">View Projects</a>
+      <a class="btn btn-ghost" href="#contact">Get in Touch</a>
+    </div>
+  </div>
+</header>
+
+<section id="about" class="reveal">
+  <div class="section-tag">01 — About</div>
+  <h2>Engineer by craft, builder by heart.</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm <strong>Rani Jawed</strong>, an AI Engineer based in Karachi. I build full-stack, AI-powered products — from RAG chatbots and multi-agent systems to interactive web experiences and games.</p>
+      <p>I'm a student at <strong>GIAIC</strong> (Governor's Initiative for AI, Web3 &amp; Metaverse), working through the Agent Factory curriculum — agentic AI, prompting, and spec-driven development, every single day.</p>
+      <p>Design bhi meri strength hai: har product ko sirf functional nahi, <strong>khoobsurat</strong> bhi hona chahiye.</p>
+    </div>
+    <div class="fact-card">
+      <ul>
+        <li><span class="k">Based in</span><span class="v">Karachi, PK</span></li>
+        <li><span class="k">Roles</span><span class="v">AI Engineer · Developer · Designer</span></li>
+        <li><span class="k">Learning at</span><span class="v">GIAIC / Panaversity</span></li>
+        <li><span class="k">Languages</span><span class="v">Urdu · English</span></li>
+        <li><span class="k">Off-screen</span><span class="v">YouTube content</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="reveal">
+  <div class="section-tag">02 — Skills</div>
+  <h2>Toolbox</h2>
+  <p class="section-lede">Full-stack se le kar agentic AI tak — jo cheez product ko zinda karti hai, woh yahan hai.</p>
+  <div class="skill-groups">
+    <div class="skill-card">
+      <h3><span class="dot"></span>AI Engineering</h3>
+      <div class="chips">
+        <span class="chip">Agentic AI</span><span class="chip">RAG Pipelines</span><span class="chip">Prompt Engineering</span><span class="chip">OpenAI Agents SDK</span><span class="chip">Qdrant</span><span class="chip">Cohere Embeddings</span><span class="chip">MCP</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h3><span class="dot"></span>Full-Stack Development</h3>
+      <div class="chips">
+        <span class="chip">Next.js 15</span><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">FastAPI</span><span class="chip">Python</span><span class="chip">Tailwind CSS</span><span class="chip">Three.js</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h3><span class="dot"></span>UI / UX Design</h3>
+      <div class="chips">
+        <span class="chip">Design Systems</span><span class="chip">Glassmorphism</span><span class="chip">Framer Motion</span><span class="chip">Figma Thinking</span><span class="chip">Accessibility</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h3><span class="dot"></span>Content Creation</h3>
+      <div class="chips">
+        <span class="chip">YouTube Scripts</span><span class="chip">Tech Content</span><span class="chip">Roman Urdu Content</span><span class="chip">Storytelling</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="reveal">
+  <div class="section-tag">03 — Projects</div>
+  <h2>Selected Work</h2>
+  <p class="section-lede">Har project ka ek maqsad hai: koi masla solve karna — aur usay khoobsurti se solve karna.</p>
+  <div class="projects">
+    <article class="project">
+      <div class="ptag">AI / RAG</div>
+      <h3>Physical AI Textbook Chatbot</h3>
+      <p>A RAG chatbot that answers questions from a Physical AI textbook using Cohere embeddings and Qdrant vector search — query the book instead of scrolling it.</p>
+      <div class="stack"><span class="chip">FastAPI</span><span class="chip">Qdrant</span><span class="chip">Cohere</span><span class="chip">RAG</span></div>
+    </article>
+    <article class="project">
+      <div class="ptag">Hackathon</div>
+      <h3>Todo Evolution</h3>
+      <p>A 5-phase spec-driven development challenge: the same todo app evolving from a CLI tool to a cloud-native, AI-powered deployment with FastAPI, Next.js, and Kubernetes.</p>
+      <div class="stack"><span class="chip">Spec-Driven Dev</span><span class="chip">FastAPI</span><span class="chip">Next.js</span><span class="chip">Kubernetes</span></div>
+    </article>
+    <article class="project">
+      <div class="ptag">Web Game</div>
+      <h3>The Honesty Lab</h3>
+      <p>An interactive web game about AI honesty and sycophancy, starring SYCOBOT and TRUTHBOT — built and polished across many iterative cycles.</p>
+      <div class="stack"><span class="chip">HTML/CSS/JS</span><span class="chip">Game Design</span><span class="chip">Interaction Design</span></div>
+    </article>
+    <article class="project">
+      <div class="ptag">Games</div>
+      <h3>Browser Game Trio</h3>
+      <p>Cat vs Mouse Escape (achievements, combos, music), a snake battle game with an accessories shop, and a 3D first-person house-exploration horror game built with Three.js.</p>
+      <div class="stack"><span class="chip">Three.js</span><span class="chip">JavaScript</span><span class="chip">Game Loops</span></div>
+    </article>
+    <article class="project">
+      <div class="ptag">Web</div>
+      <h3>Portfolio &amp; Editor</h3>
+      <p>A Next.js 15 personal site with glassmorphism, dark/light mode and Framer Motion — plus a separate editor tool to update it without touching code.</p>
+      <div class="stack"><span class="chip">Next.js 15</span><span class="chip">Framer Motion</span><span class="chip">Three.js</span></div>
+    </article>
+    <article class="project">
+      <div class="ptag">Multi-Agent</div>
+      <h3>Multi-Agent Systems</h3>
+      <p>Designing and building multi-agent workflows with the Agent Factory methodology — agents that plan, call tools, and collaborate to finish real tasks.</p>
+      <div class="stack"><span class="chip">Agentic AI</span><span class="chip">Python</span><span class="chip">Tool Calling</span></div>
+    </article>
+  </div>
+</section>
+
+<section id="journey" class="reveal">
+  <div class="section-tag">04 — Journey</div>
+  <h2>The Road So Far</h2>
+  <div class="timeline">
+    <div class="t-item">
+      <div class="when">2025 — Present</div>
+      <h3>Student · GIAIC (Agent Factory)</h3>
+      <p>Deep in the Agent Factory curriculum: agentic AI, prompting in 2026, Markdown/HTML pipelines, skills &amp; connectors, and spec-driven development methodology.</p>
+    </div>
+    <div class="t-item">
+      <div class="when">Ongoing</div>
+      <h3>Creator · Tech Content</h3>
+      <p>YouTube scripts and content on Agent Factory, GIAIC curriculum, and AI concepts — in Roman Urdu, for the audience that needs it most.</p>
+    </div>
+    <div class="t-item">
+      <div class="when">Background</div>
+      <h3>Full-Stack Developer</h3>
+      <p>Years of building with React, Next.js, FastAPI, TypeScript and Tailwind — from portfolio sites to multi-agent systems and AI-integrated products.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="reveal">
+  <div class="contact-wrap">
+    <h2>Chalo kuch <span style="background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent">banate hain.</span></h2>
+    <p>Project ya collaboration ke baare mein baat karni ho — inbox hamesha open hai.</p>
+    <div class="contact-links">
+      <a class="btn btn-primary" href="https://mail.google.com/mail/?view=cm&fs=1&to=shaikhrj65@gmail.com" target="_blank" rel="noopener">📧 shaikhrj65@gmail.com</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/rani-jawed-470a85245/" target="_blank" rel="noopener" aria-label="LinkedIn">LinkedIn</a>
+      <a class="btn btn-ghost" href="https://github.com/RaniJawed" target="_blank" rel="noopener" aria-label="GitHub">GitHub</a>
+      <a class="btn btn-ghost" href="https://www.youtube.com/@LearnWithRani-p2t" target="_blank" rel="noopener" aria-label="YouTube">YouTube</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Rani Jawed · Built with dil se, in Karachi
+</footer>
+
+<script>
+// Typed prompt animation
+const phrases = [
+  "design. build. iterate.",
+  "prompt like an engineer.",
+  "idea → code → deploy."
+];
+const typedEl = document.getElementById('typed');
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (reduced) {
+  typedEl.textContent = phrases[0];
+} else {
+  let pi = 0, ci = 0, deleting = false;
+  function tick(){
+    const p = phrases[pi];
+    if(!deleting){
+      typedEl.textContent = p.slice(0, ++ci);
+      if(ci === p.length){ deleting = true; setTimeout(tick, 1800); return; }
+      setTimeout(tick, 55);
+    } else {
+      typedEl.textContent = p.slice(0, --ci);
+      if(ci === 0){ deleting = false; pi = (pi+1) % phrases.length; }
+      setTimeout(tick, 28);
+    }
+  }
+  tick();
+}
+
+// Mobile hamburger menu
+const burger = document.getElementById('hamburger');
+const navLinks = document.getElementById('navLinks');
+burger.addEventListener('click', ()=>{
+  const open = navLinks.classList.toggle('open');
+  burger.classList.toggle('open', open);
+  burger.setAttribute('aria-expanded', open);
+  burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+});
+navLinks.querySelectorAll('a').forEach(a=>{
+  a.addEventListener('click', ()=>{
+    navLinks.classList.remove('open');
+    burger.classList.remove('open');
+    burger.setAttribute('aria-expanded','false');
+  });
+});
+
+// Scroll reveal
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); } });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
